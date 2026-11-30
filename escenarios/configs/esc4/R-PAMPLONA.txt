@@ -1,0 +1,72 @@
+! ===== Configuración de R-PAMPLONA (sede Pamplona) =====
+! Generada por el Planificador VLSM. Pegar desde el modo Router>
+enable
+configure terminal
+hostname R-PAMPLONA
+no ip domain-lookup
+enable secret class
+service password-encryption
+banner motd #Acceso solo para personal autorizado#
+line console 0
+ password cisco
+ login
+ logging synchronous
+ exit
+line vty 0 4
+ password cisco
+ login
+ exit
+! Autenticación PPP CHAP: un usuario por cada vecino (misma clave en ambos lados)
+username R-CUCUTA password cisco123
+username R-OCANA password cisco123
+username R-TIBU password cisco123
+!
+interface GigabitEthernet0/0
+ description LAN LAN-Pamplona
+ ip address 192.168.50.1 255.255.255.192
+ no shutdown
+ exit
+!
+interface Serial0/0/0
+ description WAN hacia R-CUCUTA
+ bandwidth 4000
+ encapsulation ppp
+ ppp authentication chap
+ ! Este extremo debe ser el DCE del cable serial
+ clock rate 4000000
+ ip address 192.168.50.121 255.255.255.252
+ no shutdown
+ exit
+!
+interface Serial0/0/1
+ description WAN hacia R-OCANA
+ bandwidth 1300
+ encapsulation ppp
+ ppp authentication chap
+ ! Este extremo debe ser el DCE del cable serial
+ clock rate 1300000
+ ip address 192.168.50.125 255.255.255.252
+ no shutdown
+ exit
+!
+interface Serial0/1/0
+ description WAN hacia R-TIBU
+ bandwidth 800
+ encapsulation ppp
+ ppp authentication chap
+ ! Este extremo debe ser el DCE del cable serial
+ clock rate 800000
+ ip address 192.168.50.129 255.255.255.252
+ no shutdown
+ exit
+!
+router ospf 1
+ router-id 1.1.1.1
+ network 192.168.50.0 0.0.0.63 area 0
+ network 192.168.50.120 0.0.0.3 area 0
+ network 192.168.50.124 0.0.0.3 area 0
+ network 192.168.50.128 0.0.0.3 area 0
+ passive-interface GigabitEthernet0/0
+ exit
+end
+write memory

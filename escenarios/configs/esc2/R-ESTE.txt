@@ -1,0 +1,42 @@
+! ===== Configuración de R-ESTE (sede Este) =====
+! Generada por el Planificador VLSM. Pegar desde el modo Router>
+enable
+configure terminal
+hostname R-ESTE
+no ip domain-lookup
+enable secret class
+service password-encryption
+banner motd #Acceso solo para personal autorizado#
+line console 0
+ password cisco
+ login
+ logging synchronous
+ exit
+line vty 0 4
+ password cisco
+ login
+ exit
+!
+interface GigabitEthernet0/0
+ description LAN LAN-Este
+ ip address 172.16.1.193 255.255.255.224
+ no shutdown
+ exit
+!
+interface Serial0/0/0
+ description WAN hacia R-PRINCIPAL
+ bandwidth 4000
+ encapsulation hdlc
+ ip address 172.16.1.234 255.255.255.252
+ no shutdown
+ exit
+!
+router eigrp 100
+ eigrp router-id 4.4.4.4
+ no auto-summary
+ network 172.16.1.192 0.0.0.31
+ network 172.16.1.232 0.0.0.3
+ passive-interface GigabitEthernet0/0
+ exit
+end
+write memory

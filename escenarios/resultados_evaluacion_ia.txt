@@ -1,0 +1,20 @@
+
+=== Reglas (línea base sin IA) ===
+  caso 5: hosts esperado=[30, 120] obtenido=[]
+  caso 5: enlaces esperado=1 obtenido=0
+  caso 6: enlaces esperado=1 obtenido=2
+  caso 9: enlaces esperado=1 obtenido=2
+  hosts            9/10  (90 %)
+  protocolo        10/10  (100 %)
+  encapsulamiento  10/10  (100 %)
+  enlaces          7/10  (70 %)
+  red_base         4/4  (100 %)
+  Casos 100 % correctos: 7/10
+
+=== LLM gemini gemini-3.5-flash ===
+  hosts            10/10  (100 %)
+  protocolo        10/10  (100 %)
+  encapsulamiento  10/10  (100 %)
+  enlaces          10/10  (100 %)
+  red_base         4/4  (100 %)
+  Casos 100 % correctos: 10/10

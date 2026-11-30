@@ -1,0 +1,44 @@
+! ===== Configuración de R-CUCUTA (sede Cucuta) =====
+! Generada por el Planificador VLSM. Pegar desde el modo Router>
+enable
+configure terminal
+hostname R-CUCUTA
+no ip domain-lookup
+enable secret class
+service password-encryption
+banner motd #Acceso solo para personal autorizado#
+line console 0
+ password cisco
+ login
+ logging synchronous
+ exit
+line vty 0 4
+ password cisco
+ login
+ exit
+! Autenticación PPP CHAP: un usuario por cada vecino (misma clave en ambos lados)
+username R-PAMPLONA password cisco123
+!
+interface GigabitEthernet0/0
+ description LAN LAN-Cucuta
+ ip address 192.168.50.65 255.255.255.224
+ no shutdown
+ exit
+!
+interface Serial0/0/0
+ description WAN hacia R-PAMPLONA
+ bandwidth 4000
+ encapsulation ppp
+ ppp authentication chap
+ ip address 192.168.50.122 255.255.255.252
+ no shutdown
+ exit
+!
+router ospf 1
+ router-id 2.2.2.2
+ network 192.168.50.64 0.0.0.31 area 0
+ network 192.168.50.120 0.0.0.3 area 0
+ passive-interface GigabitEthernet0/0
+ exit
+end
+write memory

@@ -1,0 +1,66 @@
+! ===== Configuración de R-PRINCIPAL (sede Principal) =====
+! Generada por el Planificador VLSM. Pegar desde el modo Router>
+enable
+configure terminal
+hostname R-PRINCIPAL
+no ip domain-lookup
+enable secret class
+service password-encryption
+banner motd #Acceso solo para personal autorizado#
+line console 0
+ password cisco
+ login
+ logging synchronous
+ exit
+line vty 0 4
+ password cisco
+ login
+ exit
+!
+interface GigabitEthernet0/0
+ description LAN LAN-Principal
+ ip address 172.16.0.1 255.255.255.0
+ no shutdown
+ exit
+!
+interface Serial0/0/0
+ description WAN hacia R-NORTE
+ bandwidth 4000
+ encapsulation hdlc
+ ! Este extremo debe ser el DCE del cable serial
+ clock rate 4000000
+ ip address 172.16.1.225 255.255.255.252
+ no shutdown
+ exit
+!
+interface Serial0/0/1
+ description WAN hacia R-SUR
+ bandwidth 4000
+ encapsulation hdlc
+ ! Este extremo debe ser el DCE del cable serial
+ clock rate 4000000
+ ip address 172.16.1.229 255.255.255.252
+ no shutdown
+ exit
+!
+interface Serial0/1/0
+ description WAN hacia R-ESTE
+ bandwidth 4000
+ encapsulation hdlc
+ ! Este extremo debe ser el DCE del cable serial
+ clock rate 4000000
+ ip address 172.16.1.233 255.255.255.252
+ no shutdown
+ exit
+!
+router eigrp 100
+ eigrp router-id 1.1.1.1
+ no auto-summary
+ network 172.16.0.0 0.0.0.255
+ network 172.16.1.224 0.0.0.3
+ network 172.16.1.228 0.0.0.3
+ network 172.16.1.232 0.0.0.3
+ passive-interface GigabitEthernet0/0
+ exit
+end
+write memory

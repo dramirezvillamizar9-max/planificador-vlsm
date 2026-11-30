@@ -1,0 +1,1 @@
+Sede Pamplona con 60 hosts, sede Cúcuta con 28, sede Ocaña con 12 y sede Tibú con 5. PPP con autenticación CHAP, OSPF área 0, red 192.168.50.0/24

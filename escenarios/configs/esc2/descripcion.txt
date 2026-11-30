@@ -1,0 +1,1 @@
+Sede principal con 200 hosts, sucursal norte con 100, sucursal sur con 60 y sucursal este con 25. EIGRP AS 100, encapsulamiento HDLC, red 172.16.0.0/22

@@ -1,0 +1,52 @@
+! ===== Configuración de R-SUR (sede Sur) =====
+! Generada por el Planificador VLSM. Pegar desde el modo Router>
+enable
+configure terminal
+hostname R-SUR
+no ip domain-lookup
+enable secret class
+service password-encryption
+banner motd #Acceso solo para personal autorizado#
+line console 0
+ password cisco
+ login
+ logging synchronous
+ exit
+line vty 0 4
+ password cisco
+ login
+ exit
+!
+interface GigabitEthernet0/0
+ description LAN LAN-Sur
+ ip address 10.10.3.1 255.255.255.128
+ no shutdown
+ exit
+!
+interface Serial0/0/0
+ description WAN hacia R-NORTE
+ bandwidth 4000
+ encapsulation ppp
+ ip address 10.10.3.134 255.255.255.252
+ no shutdown
+ exit
+!
+interface Serial0/0/1
+ description WAN hacia R-PRINCIPAL
+ bandwidth 4000
+ encapsulation ppp
+ ! Este extremo debe ser el DCE del cable serial
+ clock rate 4000000
+ ip address 10.10.3.137 255.255.255.252
+ no shutdown
+ exit
+!
+router ospf 1
+ router-id 3.3.3.3
+ network 10.10.3.0 0.0.0.127 area 0
+ network 10.10.3.132 0.0.0.3 area 0
+ network 10.10.3.136 0.0.0.3 area 0
+ passive-interface GigabitEthernet0/0
+ exit
+end
+write memory

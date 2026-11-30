@@ -1,0 +1,22 @@
+[
+  {"texto": "Sede principal con 120 hosts, dos sucursales de 50 y 20, enlaces seriales con PPP, OSPF en área 0",
+   "esperado": {"hosts": [20, 50, 120], "protocolo": "OSPF", "encapsulamiento": "PPP", "enlaces": 2}},
+  {"texto": "Sede principal con 200 hosts, sucursal norte con 100, sucursal sur con 60 y sucursal este con 25. EIGRP AS 100, encapsulamiento HDLC, red 172.16.0.0/22",
+   "esperado": {"hosts": [25, 60, 100, 200], "protocolo": "EIGRP", "encapsulamiento": "HDLC", "enlaces": 3, "red_base": "172.16.0.0/22"}},
+  {"texto": "Tres sedes en anillo: sede principal con 500 hosts, sede norte con 250 y sede sur con 100. OSPF área 0, red 10.10.0.0/16",
+   "esperado": {"hosts": [100, 250, 500], "protocolo": "OSPF", "encapsulamiento": "PPP", "enlaces": 3, "red_base": "10.10.0.0/16"}},
+  {"texto": "Sede Pamplona con 60 hosts, sede Cúcuta con 28, sede Ocaña con 12 y sede Tibú con 5. PPP con autenticación CHAP, OSPF área 0, red 192.168.50.0/24",
+   "esperado": {"hosts": [5, 12, 28, 60], "protocolo": "OSPF", "encapsulamiento": "PPP", "enlaces": 3, "red_base": "192.168.50.0/24"}},
+  {"texto": "Necesito conectar la matriz, que tiene ciento veinte computadores, con una sucursal de treinta equipos usando EIGRP.",
+   "esperado": {"hosts": [30, 120], "protocolo": "EIGRP", "encapsulamiento": "PPP", "enlaces": 1}},
+  {"texto": "La empresa tiene un edificio central con dos áreas: administración con 40 PCs y producción con 90 PCs. Además hay una bodega con 10 equipos conectada por serial HDLC. Enrutamiento OSPF.",
+   "esperado": {"hosts": [10, 40, 90], "protocolo": "OSPF", "encapsulamiento": "HDLC", "enlaces": 1}},
+  {"texto": "Diseña una red para un colegio: sede principal de 250 estudiantes con computador, sede primaria con 80 y sede rural con 15. Los tres routers en malla con PPP y OSPF área 0. Use 10.0.0.0/22",
+   "esperado": {"hosts": [15, 80, 250], "protocolo": "OSPF", "encapsulamiento": "PPP", "enlaces": 3, "red_base": "10.0.0.0/22"}},
+  {"texto": "Oficina Bogotá 70 usuarios con VoIP, oficina Medellín 35 usuarios, oficina Cali 18 usuarios. Bogotá es la principal. EIGRP sistema autónomo 10, HDLC.",
+   "esperado": {"hosts": [18, 35, 70], "protocolo": "EIGRP", "encapsulamiento": "HDLC", "enlaces": 2}},
+  {"texto": "Hospital con urgencias (45 equipos) y consulta externa (100 equipos) en la sede principal, y un centro de salud remoto con 22 equipos. OSPF, PPP.",
+   "esperado": {"hosts": [22, 45, 100], "protocolo": "OSPF", "encapsulamiento": "PPP", "enlaces": 1}},
+  {"texto": "Cuatro sucursales de 30, 30, 14 y 6 hosts conectadas a una sede central de 100 hosts con enlaces punto a punto /30, EIGRP 200",
+   "esperado": {"hosts": [6, 14, 30, 30, 100], "protocolo": "EIGRP", "encapsulamiento": "PPP", "enlaces": 4}}
+]

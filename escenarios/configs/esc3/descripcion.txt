@@ -1,0 +1,1 @@
+Tres sedes en anillo: sede principal con 500 hosts, sede norte con 250 y sede sur con 100. OSPF área 0, red 10.10.0.0/16, enlaces seriales PPP
