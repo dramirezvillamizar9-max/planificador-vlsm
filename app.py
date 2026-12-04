@@ -40,6 +40,23 @@ def clave_entorno(nombre: str) -> str:
     return valor
 
 
+def campo_clave(nombre: str) -> str:
+    """Campo de API key que nunca envía al navegador la clave guardada en el servidor.
+
+    Si el usuario deja el campo vacío, se usa la clave de los secretos / variables de entorno,
+    pero solo en el servidor: el valor por defecto de un widget de Streamlit viaja al navegador
+    y cualquiera podría leerlo con las herramientas de desarrollador.
+    """
+    del_servidor = clave_entorno(nombre)
+    escrita = st.text_input(
+        "API key", "", type="password",
+        placeholder="Usando la clave del servidor" if del_servidor else "Pegue su API key",
+        help="Déjelo vacío para usar la clave configurada en el servidor (si existe).")
+    if not escrita and del_servidor:
+        st.caption("🔒 Se usará la clave configurada en el servidor.")
+    return escrita or del_servidor
+
+
 st.set_page_config(page_title="Planificador VLSM + IOS", page_icon="🌐", layout="wide")
 ss = st.session_state
 ss.setdefault("borrador", None)
@@ -56,11 +73,11 @@ with st.sidebar:
     if proveedor == "Gemini":
         modelo = st.text_input("Modelo", "gemini-3.5-flash",
                                help="gemini-2.5-flash ya no está disponible para claves nuevas.")
-        api_key = st.text_input("API key", clave_entorno("GEMINI_API_KEY"), type="password")
+        api_key = campo_clave("GEMINI_API_KEY")
     elif proveedor == "OpenAI / compatible":
         modelo = st.text_input("Modelo", "gpt-4o-mini")
         base_url = st.text_input("Base URL", "https://api.openai.com/v1")
-        api_key = st.text_input("API key", clave_entorno("OPENAI_API_KEY"), type="password")
+        api_key = campo_clave("OPENAI_API_KEY")
     elif proveedor == "Ollama (local)":
         modelo = st.text_input("Modelo", "llama3.1")
         base_url = st.text_input("URL de Ollama", "http://localhost:11434")
