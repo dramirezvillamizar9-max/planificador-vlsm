@@ -151,18 +151,18 @@ if ss.borrador:
     st.markdown("**Sedes (un router por sede)**")
     df_sedes = pd.DataFrame([{"nombre": s["nombre"], "usuarios": s["usuarios"],
                               "servicios": ", ".join(s["servicios"])} for s in b["sedes"]])
-    df_sedes = st.data_editor(df_sedes, num_rows="dynamic", use_container_width=True, key=f"ds{v}",
+    df_sedes = st.data_editor(df_sedes, num_rows="dynamic", width="stretch", key=f"ds{v}",
                               column_config={"servicios": st.column_config.TextColumn(
                                   help="Separados por coma: " + ", ".join(SERVICIOS_VALIDOS))})
     cl, ce = st.columns(2)
     with cl:
         st.markdown("**LAN**")
         df_lans = st.data_editor(pd.DataFrame(b["lans"], columns=["sede", "nombre", "hosts"]),
-                                 num_rows="dynamic", use_container_width=True, key=f"dl{v}")
+                                 num_rows="dynamic", width="stretch", key=f"dl{v}")
     with ce:
         st.markdown("**Enlaces WAN**")
         df_enl = st.data_editor(pd.DataFrame(b["enlaces"], columns=["a", "b", "medio"]),
-                                num_rows="dynamic", use_container_width=True, key=f"de{v}",
+                                num_rows="dynamic", width="stretch", key=f"de{v}",
                                 column_config={"medio": st.column_config.SelectboxColumn(
                                     options=["serial", "ethernet"])})
 
@@ -221,9 +221,9 @@ if ss.req:
         m1.metric("Red base", req["red_base"])
         m2.metric("Direcciones asignadas", f"{usadas} / {total}")
         m3.metric("Uso del espacio", f"{100 * usadas / total:.1f} %")
-        st.dataframe(df_vlsm, use_container_width=True, hide_index=True)
+        st.dataframe(df_vlsm, width="stretch", hide_index=True)
         st.markdown("**Tabla de direccionamiento**")
-        st.dataframe(df_tabla, use_container_width=True, hide_index=True)
+        st.dataframe(df_tabla, width="stretch", hide_index=True)
         st.caption("Orden de asignación: de la subred más grande a la más pequeña; cada bloque se alinea a "
                    "su salto, por eso no hay solapamientos (verificado por código).")
 
@@ -238,7 +238,7 @@ if ss.req:
         st.pyplot(dibujar_topologia(plan, req))
 
     with t4:
-        st.dataframe(df_bw, use_container_width=True, hide_index=True)
+        st.dataframe(df_bw, width="stretch", hide_index=True)
         st.markdown("**Demanda por sede**")
         st.dataframe(pd.DataFrame([{"Sede": k, "Demanda (kbps)": v} for k, v in plan["demanda_sedes"].items()]),
                      hide_index=True)
